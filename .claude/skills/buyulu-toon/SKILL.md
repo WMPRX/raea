@@ -87,12 +87,12 @@ Her adımın nerede çalıştığı raea skill'indeki gibi: **HEADLESS** (yalnı
 
 4. **En zor çekim önce — HEADLESS.** Neredeyse her zaman doruk çekimi (8: kırmızı yıkama + ekstrem yakına itme
    + ifade zinciri). Yalnız onu yap ve birkaç anını çiz:
-   `raea render compositions/film.tsx -o out/stills --at 12.0,13.4,14.8`
+   `raea render compositions/film.tsx -o out/stills --at 360,402,444` (`--at` kare numarası alır, saniye değil: sn × 30)
    Still'leri `referans/kareler.jpg` ile yan yana koy ve "Kontrol listesi"ni uygula.
    *Bitti: bu kareleri yayınlardın.*
 
 5. **Bütün film — HEADLESS.** Çekimleri tahtadan sırayla kur; her değişiklikten sonra birkaç anı
-   `--at` ile çiz (her çekimden bir kare: başlangıçları `BAS[]`'tan hesapla). Sonra:
+   `--at` ile çiz (kare numarasıyla; her çekimden bir kare: başlangıçları `BAS[]`'tan hesapla). Sonra:
    `raea render compositions/film.tsx -o out/film.mp4`
    Render kendi sonunda `raea check`'i çalıştırır ve `out/film.check.json` yazar; her ERROR'u düzelt.
    `raea media sheet out/film.mp4` ile filmin kontak sayfasını çıkar ve `referans/kontak-2fps.jpg` ile karşılaştır.
@@ -158,7 +158,20 @@ Bunlar tat meselesi: kişinin brief'i, `taste.ts`'i ya da cevabı belirler, bu s
 
 ## Durum
 
-Kit raea'nın belgelenmiş API'leriyle yazıldı (ToonMaterial, ImagePlane, Bloom, Fog, Grade, ToneMapping, ışıklar,
-Sequence). Bu skill'in oluşturulduğu ortamda GPU ve raea kurulumu olmadığı için `starter/film.tsx` henüz
-render edilmedi: ilk kullanımda 4. adımı (still'ler) mutlaka yap, bir prop hata verirse rehbere bakıp düzelt
-ve düzeltmeyi bu skill'e geri yaz.
+Kit raea'nın belgelenmiş API'leriyle yazıldı ve raea 0.1.0 (kaynaktan derlenmiş, Linux, Mesa llvmpipe yazılımsal
+Vulkan) ile 30 saniyelik bir filmde render edilerek doğrulandı. O turda bulunan ve kite işlenen düzeltmeler:
+
+- `Grade temperature` raea'da CIE x kaymasıdır (yaklaşık -0.3..0.3). `RUH` tablosundaki `sicaklik` değerleri
+  (-2..5) `kit/isik.tsx`'te 0.03 ile çarpılır; çarpmadan verilirse bütün kare yeşile ya da kırmızıya kayar.
+- Saç kabuğu kafanın daha arkasında (`z = -0.17`): önceki konumda yüzün üstünde çapraz bir bant çiziyordu.
+- Kenar ışığı (`rim`) 0.12'ye indi: referansta beyaz kenar parlaması yok denecek kadar az.
+- Büyü çemberinin iki halkası farklı yükseklikte: aynı düzlemde titreşiyordu (z-fighting).
+- Kırmızı yıkama (`RenkYikama`) doruğun karanlık atölyesinde `guc={0.35}` ile daha iyi; 0.55 kareyi çamurlaştırır.
+
+Çalıştırma notları:
+- Proje klasörü bir git deposu olmalı (`git init`): raea, `../kit/` gibi klasör dışı içe aktarmaları yalnız
+  raea'nın evinden ya da projenin git kökünden kabul eder.
+- raea kaynaktan derlendiyse 3D için `sdk/react/js` ve `sdk/react/tw` içinde `bun install --frozen-lockfile`
+  çalıştırılmış olmalı; yoksa render "bevy_react is not defined" der.
+- raea değişmemiş bir dosyayı önceki hatayla yeniden reddeder: düzelttikten sonra dosyayı kaydet.
+- `raea render`'ın `clips` hataları (saç küresi kafanın içinde, kollar gövdede) ilkel chibi için bilinçlidir.

@@ -47,7 +47,7 @@ export function ToonIsik({
       )}
       <Fog color={r.sis} near={r.sisYakin} far={r.sisUzak} />
       <Bloom intensity={r.parlama} threshold={0.85} />
-      <Grade temperature={r.sicaklik} vignette={r.vinyet} />
+      <Grade temperature={r.sicaklik * 0.03} vignette={r.vinyet} />
     </>
   );
 }

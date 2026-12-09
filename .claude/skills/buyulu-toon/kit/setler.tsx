@@ -90,7 +90,7 @@ export function Atolye({ f = 0 }: { f?: number }) {
       <Kutu k={[-3.6, 0.8, -2.6]} b={[1.8, 0.1, 1.0]} renk={PALET.duvarGolge} />
       {/* tebeşir büyü çemberi: ince, açık renkli halkalar (ToonMaterial değil: çizgisiz, düz, hafif parlak) */}
       {[1.6, 1.35].map((r, i) => (
-        <Mesh3d key={`cember${i}`} transform={Transform.fromXyz(0.4, 0.005, 0.4)}>
+        <Mesh3d key={`cember${i}`} transform={Transform.fromXyz(0.4, 0.005 + i * 0.006, 0.4)}>
           <Cylinder radius={r} half_height={0.002} />
           <StandardMaterial base_color={i ? PALET.zeminAhsap : "#f4ead6"} emissive={i ? undefined : LinearRgba.from(Srgba.hex("#f4ead6")).mul(0.4)} unlit />
         </Mesh3d>

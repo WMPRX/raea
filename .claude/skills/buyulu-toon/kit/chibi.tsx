@@ -27,7 +27,7 @@ export function Yuz({ ifade, boy = 0.9, z = 0.52, y = 0 }: { ifade: Ifade; boy?:
 }
 
 const toon = (renk: string, golge?: string, cizgi = 3) => (
-  <ToonMaterial base_color={renk} shadow_color={golge} steps={2} rim={{ intensity: 0.35, width: 0.2 }} outline={{ width: cizgi, color: MUREKKEP }} />
+  <ToonMaterial base_color={renk} shadow_color={golge} steps={2} rim={{ intensity: 0.12, width: 0.15 }} outline={{ width: cizgi, color: MUREKKEP }} />
 );
 
 export type ChibiProps = {
@@ -85,7 +85,7 @@ export function Chibi({
           {toon(TEN, TEN_GOLGE)}
         </Mesh3d>
         {/* saç: kafanın arka-üstünü saran biraz büyük bir küre kabuğu */}
-        <Mesh3d transform={Transform.fromXyz(0, 0.08, -0.08).withScale([1.06, 0.98, 1.02])}>
+        <Mesh3d transform={Transform.fromXyz(0, 0.12, -0.17).withScale([1.05, 0.97, 0.94])}>
           <Sphere radius={0.5} />
           {toon(sac)}
         </Mesh3d>
